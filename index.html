@@ -282,7 +282,9 @@ DRAW.poem = function(){ const l = (S.sync.poems && S.sync.poems.items) || []; $(
   $('po-t').textContent = String(p.t || ''); $('po-a').textContent = String(p.a || '');
   const pl = $('po-l'); pl.textContent = ''; pl.scrollTop = 0; (Array.isArray(p.l) ? p.l : []).forEach(x => { const e = document.createElement('span'); e.textContent = String(x).replace(/--/g, '\u2014').replace(/_([^_]+)_/g, '$1') || '\u00a0'; pl.append(e); }); };
 
-function draw(){ events(); for (const f of Object.values(DRAW)) f(); drawSky(); }
+/* never show half a row: the list ends after the last row that fits, the rest scrolls */
+function fit(){ const b = $('events'); b.style.maxHeight = ''; const top = b.getBoundingClientRect().top - b.scrollTop, room = b.clientHeight; let h = 0; for (const r of b.querySelectorAll('.ev')){ const e = r.getBoundingClientRect().bottom - top; if (e > room + 1) break; h = e; } if (h && b.scrollHeight > room + 1) b.style.maxHeight = h + 'px'; }
+function draw(){ events(); fit(); for (const f of Object.values(DRAW)) f(); drawSky(); }
 function clock(){ const d = new Date(); $('clock').textContent = pad(d.getHours()) + '.' + pad(d.getMinutes()); $('date').textContent = d.toLocaleDateString('en-GB', { weekday: 'long' }) + ' ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); if (iso(d) !== now){ now = iso(d); draw(); } }
 
 const mem = { get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }, del(k){ try { localStorage.removeItem(k); } catch (e) {} } };
@@ -321,7 +323,7 @@ async function weather(){
 document.querySelectorAll('[data-run]').forEach(a => { const back = encodeURIComponent(location.href.split('#')[0]); a.href = 'shortcuts://x-callback-url/run-shortcut?name=' + encodeURIComponent(a.dataset.run) + '&x-success=' + back + '&x-cancel=' + back + '&x-error=' + back; });
 
 const born = Date.now();
-clock(); draw(); setInterval(clock, 5000); setInterval(drawSky, 60000); addEventListener('resize', drawSky);
+clock(); draw(); setInterval(clock, 1000); setInterval(drawSky, 60000); addEventListener('resize', () => { drawSky(); fit(); }); addEventListener('pageshow', clock); addEventListener('focus', clock); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 fetch('content.json').then(r => r.json()).then(c => { S.sync.art = { items: c.art }; S.sync.poems = { items: c.poems }; S.sync.sayings = { items: c.sayings }; ready = true; draw(); }).catch(() => {});
 weather(); plans(); setInterval(weather, 18e5); setInterval(plans, 9e5);
 document.addEventListener('visibilitychange', () => { if (!document.hidden){ clock(); weather(); plans(); } });
