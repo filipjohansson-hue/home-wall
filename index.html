@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#060913">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Home wall"><link rel="apple-touch-icon" href="icon.png">
 <title>Home wall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -320,7 +321,7 @@ async function weather(){
 }
 
 /* the light buttons run shortcuts on this iPad and come back here */
-document.querySelectorAll('[data-run]').forEach(a => { const back = encodeURIComponent(location.href.split('#')[0]); a.href = 'shortcuts://x-callback-url/run-shortcut?name=' + encodeURIComponent(a.dataset.run) + '&x-success=' + back + '&x-cancel=' + back + '&x-error=' + back; });
+document.querySelectorAll('[data-run]').forEach(a => { const back = encodeURIComponent(location.href.split('#')[0]); /* opened from the Home Screen there is no Safari page to return to, so only run the shortcut */ a.href = navigator.standalone ? 'shortcuts://run-shortcut?name=' + encodeURIComponent(a.dataset.run) : 'shortcuts://x-callback-url/run-shortcut?name=' + encodeURIComponent(a.dataset.run) + '&x-success=' + back + '&x-cancel=' + back + '&x-error=' + back; });
 
 const born = Date.now();
 clock(); draw(); setInterval(clock, 1000); setInterval(drawSky, 60000); addEventListener('resize', () => { drawSky(); fit(); }); addEventListener('pageshow', clock); addEventListener('focus', clock); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
