@@ -206,6 +206,19 @@ dialog.old[open]{display:block;position:fixed;top:5vh;left:0;right:0;margin:0 au
 .lbs.five{align-content:start}
 .five .lb{min-height:58px;height:58px}.five .w{grid-column:1/-1;justify-content:center}
 @media(min-width:700px) and (orientation:portrait){.lbs.five{gap:9px}.five .lb{min-height:46px;height:46px}}
+#po-u{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:46px;padding:0 20px 0 15px;margin:4px 0 14px;border-radius:99px;background:var(--mint);color:var(--on);font-weight:600;text-decoration:none}#po-u[hidden]{display:none}#po-u svg{width:20px;height:20px;fill:currentColor}
+@media(min-width:700px){#poem.lg #po-l{font-size:14px;line-height:1.34;margin:4px 0 6px}#poem.lg .hd{margin-bottom:0}}
+#wk{padding:12px 14px 14px;flex:none;overflow:hidden}
+#wkg{display:grid;grid-template-columns:24px repeat(7,minmax(0,1fr));gap:5px 4px;align-items:stretch}
+#evat,#plans h2{white-space:nowrap}#wkg i{font-style:normal;font-size:11px;line-height:1.2;color:var(--mu);text-align:center;padding-bottom:1px;white-space:nowrap}#wkg i.n{color:var(--mint);font-weight:600}
+#wkg em{font-style:normal;width:24px;height:24px;align-self:center;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--s2);color:var(--n1)}
+#wkg u{text-decoration:none;min-height:36px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.2;background:var(--s2);color:var(--n1);overflow:hidden;white-space:nowrap}
+#wkg u b{font-weight:600;color:var(--ink)}
+#wkg u.e{background:rgba(255,200,87,.16);color:#FFDC95}#wkg u.e b{color:var(--amber)}
+#wkg u.a{background:rgba(94,242,184,.14);box-shadow:inset 0 0 0 1px rgba(94,242,184,.35)}#wkg u.a b{color:var(--mint);max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 5px}
+#wkg u.o{background:rgba(23,30,51,.35)}
+@media(min-width:700px) and (orientation:landscape){body.wkon .pg{grid-template-rows:minmax(0,1fr) auto}body.wkon #ca{grid-column:1;grid-row:1/3}body.wkon #cb{grid-column:2;grid-row:1}body.wkon #wk{grid-column:2;grid-row:2}body.wkon #cc{grid-column:3;grid-row:1/3}body.wkon .art #art{max-height:31vh}body.wkon #poem{padding-top:12px;padding-bottom:14px}body.wkon #poem .hd{margin-bottom:0}body.wkon #po-l{font-size:14.5px;line-height:1.38;margin:4px 0 6px}body.wkon #art-c{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}}
+@media(min-width:700px) and (orientation:portrait){body.wkon .pg{grid-template-rows:auto minmax(0,1fr) auto}body.wkon #cb{height:calc((100vw - 48px)*.37)}body.wkon #wk{grid-column:1/-1;grid-row:3}body.wkon #sunt{display:none!important}body.wkon .five .lb.lb{min-height:42px;height:42px}body.wkon #poem{padding-top:10px;padding-bottom:12px}body.wkon #poem .hd{margin-bottom:0;min-height:36px}body.wkon #poem #po-l{font-size:14px;line-height:1.32;margin:3px 0 5px}body.wkon .five .lb{min-height:44px;height:44px}body.wkon #sky{max-height:66px}}
 #art{cursor:pointer}
 #big{position:fixed;inset:0;z-index:50;background:#04060D;overflow:hidden;animation:big .25s ease-out}@keyframes big{from{opacity:0}}
 #big-g{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(50px) brightness(.4) saturate(1.2)}
@@ -227,9 +240,10 @@ dialog.old[open]{display:block;position:fixed;top:5vh;left:0;right:0;margin:0 au
 <section id="plans"><div class="hd"><h2>Coming up</h2><span class="sm mu rs"><span id="evat"></span><button class="rf" id="r-ev" type="button" aria-label="Check for new plans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.700L20 8.500"/><path d="M20 4v4.500h-4.500"/></svg></button></span></div>
 <form id="pw" hidden><p class="sm mu" id="pwt" style="margin:0">Type the password once to show your plans on this screen.</p><input id="pwi" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" aria-label="Password"><button class="b on" style="height:46px;text-align:center">Show plans</button></form><div id="events"></div></section></div>
 <div class="cl" id="cb"><figure class="art"><img class="g" id="art-g" alt="" aria-hidden="true"><img id="art" alt="" role="button" tabindex="0"><figcaption><span id="art-c"></span></figcaption></figure>
-<section id="poem" hidden><div class="hd"><h2>Poem of the day</h2><button class="rf" id="r-po" type="button" aria-label="Show another poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.700L20 8.500"/><path d="M20 4v4.500h-4.500"/></svg></button></div><p id="po-t"></p><p id="po-l"></p><p class="sm mu" id="po-a"></p></section></div>
+<section id="poem" hidden><div class="hd"><h2>Poem of the day</h2><button class="rf" id="r-po" type="button" aria-label="Show another poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.700L20 8.500"/><path d="M20 4v4.500h-4.500"/></svg></button></div><p id="po-t"></p><p id="po-l"></p><a id="po-u" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg>Listen</a><p class="sm mu" id="po-a"></p></section></div>
 <div class="cl" id="cc"><section id="sun"><div class="hd"><h2>Outside</h2><span class="sm mu rs"><span id="wxat">Helsinki</span><button class="rf" id="r-wx" type="button" aria-label="Update the weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.700L20 8.500"/><path d="M20 4v4.500h-4.500"/></svg></button></span></div><div id="wx"></div><svg id="sky" role="img" aria-label="Height of the sun over Helsinki today"></svg><p class="sm mu" id="sunt" style="margin-top:8px"></p></section>
 <div class="lbs five"><a class="lb m" data-run="Lights moody" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>Moody</b></a><a class="lb" data-run="Lights movie" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M8 5v14M16 5v14M3.500 9.500H8M3.500 14.500H8M16 9.500h4.500M16 14.500h4.500"/></svg><b>Movie</b></a><a class="lb" data-run="Lights work" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="11.500" rx="2"/><path d="M12 16v3.500M8.500 19.500h7"/></svg><b>Work</b></a><a class="lb f" data-run="Lights full" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><b>Full</b></a><a class="lb w" data-run="Lights off" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><b>All off</b></a></div></div>
+<section id="wk" hidden aria-label="The next seven days"><div id="wkg"></div></section>
 </div></main>
 <div id="big" role="dialog" aria-modal="true" aria-label="Painting in full screen" hidden><img id="big-g" alt="" aria-hidden="true"><img id="big-i" alt=""><p id="big-c"></p><button id="big-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <script>
@@ -277,7 +291,7 @@ function hol(y){ const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = b >
   return [[y + '-01-01', 'New Year’s Day'], [y + '-01-06', 'Epiphany'], [plus(E, -2), 'Good Friday'], [plus(E, 1), 'Easter Monday'], [y + '-05-01', 'Vappu'], [plus(E, 39), 'Ascension Day'], [j, 'Midsummer Eve'], [y + '-12-06', 'Independence Day'], [y + '-12-24', 'Christmas Eve'], [y + '-12-25', 'Christmas Day'], [y + '-12-26', 'Boxing Day']]; }
 
 function events(){ const y = +now.slice(0, 4), l = Object.entries(S.events).map(([id, e]) => { const n = +e.n || 0; return n > 0 && e.d < now ? { id, ...e, d: iso(new Date(day(e.d).getTime() + Math.ceil(gap(e.d, now) / n) * n * 864e5)) } : { id, ...e }; }).concat([...hol(y), ...hol(y + 1)].map(([d, t]) => ({ d, t, hol: 1 })))
-      .filter(e => (e.e || e.d) >= now).sort((a, b) => a.d.localeCompare(b.d) || String(a.h || '').localeCompare(b.h || ''));
+      .filter(e => (e.e || e.d) >= now && !inWeek(e)).sort((a, b) => a.d.localeCompare(b.d) || String(a.h || '').localeCompare(b.h || ''));
     const mine = l.filter(e => !e.hol).slice(0, 7), last = mine.length ? mine[mine.length - 1].d : '9999', hs = l.filter(e => e.hol && e.d <= last).slice(0, 4), show = l.filter(e => mine.includes(e) || hs.includes(e));
     
   $('events').innerHTML = known ? show.map(e => { const n = gap(now, e.d), w = e.e && e.e > e.d; return `<div class="ev${n <= 0 ? ' t' : ''}"><span class="d">${fd(e.d, { weekday: 'short' })}<b>${fd(e.d, { day: 'numeric' })}</b></span><span class="x"><b>${esc(e.t)}</b><span>${fd(e.d, { day: 'numeric', month: 'short' })}${w ? ' to ' + fd(e.e, { day: 'numeric', month: 'short' }) : ''}${e.h ? ', ' + esc(String(e.h).replace(':', '.')) : ''}<em>${n > 1 ? ', in ' + n + ' days' : ''}</em></span></span>${n <= 1 ? `<span class="pill a">${n < 0 ? 'Now' : n ? 'Tomorrow' : 'Today'}</span>` : `<span class="g">In ${n} days</span>`}</div>`; }).join('') || '<p class="none">Nothing planned.</p>' : ''; }
@@ -298,13 +312,21 @@ DRAW.wx = function(){ const w = S.sync.weather, d = w && Array.isArray(w.days) &
     + (ps.length ? `<div class="wp${ps.length > 3 ? ' four' : ''}">${ps.map((p, i) => `<div class="${i === pi ? 'n' : ''}">${esc(['Morning', ps.length > 3 ? 'Day' : 'Afternoon', 'Evening', 'Night'][i])}<b>${esc(deg(p.t))}${wxi(p.k)}</b></div>`).join('')}</div>` : ''); };
 DRAW.say = function(){ const l = (S.sync.sayings && S.sync.sayings.items) || []; $('say').hidden = !l.length; if (!l.length) return; const q = l[(Math.floor(day(now).getTime() / 864e5) * 2909 + 11) % l.length] || {}; $('say-q').textContent = String(q.q || ''); $('say-a').textContent = String(q.a || ''); };
 DRAW.poem = function(){ const l = (S.sync.poems && S.sync.poems.items) || []; $('poem').hidden = !l.length; if (!l.length) return;
-  const p = l[(Math.floor(day(now).getTime() / 864e5) * 4057 + 7 + (more.d === now ? more.n * 23 : 0)) % l.length] || {};
-  $('po-t').textContent = String(p.t || ''); $('po-a').textContent = String(p.a || '');
-  const pl = $('po-l'); pl.textContent = ''; pl.scrollTop = 0; (Array.isArray(p.l) ? p.l : []).forEach(x => { const e = document.createElement('span'); e.textContent = String(x).replace(/--/g, '\u2014').replace(/_([^_]+)_/g, '$1') || '\u00a0'; pl.append(e); }); };
+  const p = l[(Math.floor(day(now).getTime() / 864e5) * 1 + 7 + (more.d === now ? more.n : 0)) % l.length] || {};
+  $('po-t').textContent = String(p.t || ''); const lk = $('po-u'), ok = /^https:\/\/www\.youtube\.com\//.test(p.u || ''); lk.hidden = !ok; if (ok) lk.href = p.u; $('poem').classList.toggle('lg', (p.l || []).length > 6); $('po-a').textContent = String(p.a || '');
+  const pl = $('po-l'); pl.textContent = ''; pl.scrollTop = 0; (Array.isArray(p.l) ? p.l : p.s ? [p.s] : []).forEach(x => { const e = document.createElement('span'); e.textContent = String(x).replace(/--/g, '\u2014').replace(/_([^_]+)_/g, '$1') || '\u00a0'; pl.append(e); }); };
 
+/* the week strip: shifts and trips, S.week = [{d, k, f}], k and f are {s, e} for hours or {p} for a place */
+const D7 = () => [0, 1, 2, 3, 4, 5, 6].map(i => iso(new Date(day(now).getTime() + i * 864e5)));
+const inWeek = e => { const w = D7(); return /filip/i.test(e.t) && gap(e.d, e.e || e.d) <= 2 && e.d <= w[6] && (S.week || []).some(x => x.d >= e.d && x.d <= (e.e || e.d) && w.includes(x.d) && x.f && x.f.p && String(e.t).toLowerCase().includes(String(x.f.p).toLowerCase())); };
+DRAW.wk = function(){ const l = Array.isArray(S.week) ? S.week : [], w = D7(), by = d => l.find(x => x && x.d === d) || {}, on = known && l.some(x => x.d >= w[0]); $('wk').hidden = !on; document.body.classList.toggle('wkon', on); if (!on) return;
+  const tm = t => esc(String(t || '').replace(':', '.').replace(/^0/, '')), row = (ch, k) => { let h = `<em>${ch}</em>`; for (let i = 0; i < 7; i++){ const c = by(w[i])[k]; if (!c){ h += '<u class="o"></u>'; continue; }
+      if (c.p){ let n = 1; while (i + n < 7 && (by(w[i + n])[k] || {}).p === c.p) n++; h += `<u class="a" style="grid-column:span ${n}"><b>${esc(c.p)}</b></u>`; i += n - 1; continue; }
+      const eve = c.e ? c.e > '18:00' : c.s >= '17:00', both = eve && c.e && c.s < '10:00'; h += `<u class="${eve ? 'e' : ''}"><b>${both ? 'Long' : eve ? 'Eve' : 'Day'}</b>${tm(c.e || c.s)}</u>`; } return h; };
+  $('wkg').innerHTML = '<i></i>' + w.map((d, i) => `<i class="${i ? '' : 'n'}">${fd(d, { weekday: 'short' })} ${fd(d, { day: 'numeric' })}</i>`).join('') + row('K', 'k') + row('F', 'f'); };
 /* never show half a row: the list ends after the last row that fits, the rest scrolls */
 function fit(){ const b = $('events'); b.style.maxHeight = ''; const top = b.getBoundingClientRect().top - b.scrollTop, room = b.clientHeight; let h = 0; for (const r of b.querySelectorAll('.ev')){ const e = r.getBoundingClientRect().bottom - top; if (e > room + 1) break; h = e; } if (h && b.scrollHeight > room + 1) b.style.maxHeight = h + 'px'; }
-function draw(){ events(); fit(); for (const f of Object.values(DRAW)) f(); drawSky(); }
+function draw(){ events(); for (const f of Object.values(DRAW)) f(); fit(); drawSky(); }
 function clock(){ const d = new Date(); $('clock').textContent = pad(d.getHours()) + '.' + pad(d.getMinutes()); $('date').textContent = d.toLocaleDateString('en-GB', { weekday: 'long' }) + ' ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); if (iso(d) !== now){ now = iso(d); draw(); } }
 
 const mem = { get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }, del(k){ try { localStorage.removeItem(k); } catch (e) {} } };
@@ -312,7 +334,7 @@ const mem = { get(k){ try { return localStorage.getItem(k); } catch (e) { return
 /* plans: encrypted in events.json, opened with the password typed on this screen */
 const un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let last = '';
-const stamp = d => (d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ') + pad(d.getHours()) + '.' + pad(d.getMinutes());
+const stamp = d => (d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ') + pad(d.getHours()) + '.' + pad(d.getMinutes());
 async function plans(){
   let f; try { const r = await fetch('events.json?' + Date.now(), { cache: 'no-store' }); if (r.status === 404) $('events').innerHTML = '<p class="none">Your plans are not set up on this screen yet.</p>'; if (!r.ok) return false; f = await r.json(); } catch (e) { return false; }
   const pw = mem.get('wall-pw') || typed; if (!pw){ $('pw').hidden = false; return; }
@@ -321,8 +343,8 @@ async function plans(){
     const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
     const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: un(f.salt), iterations: 600000 }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
     const o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un(f.iv) }, k, un(f.ct))));
-    last = f.iv; known = true; S.events = {}; o.events.forEach((e, i) => { if (e && /^\d{4}-\d\d-\d\d$/.test(e.d)) S.events['e' + i] = e; });
-    $('evat').textContent = 'Updated ' + stamp(new Date(o.at)); $('pw').hidden = true; mem.set('wall-pw', pw); draw();
+    last = f.iv; known = true; S.week = Array.isArray(o.week) ? o.week.filter(x => x && /^\d{4}-\d\d-\d\d$/.test(x.d)) : []; S.events = {}; o.events.forEach((e, i) => { if (e && /^\d{4}-\d\d-\d\d$/.test(e.d)) S.events['e' + i] = e; });
+    $('evat').textContent = stamp(new Date(o.at)).replace(/^(?=\d\d\.)/, 'Updated '); $('pw').hidden = true; mem.set('wall-pw', pw); draw();
   } catch (e) { mem.del('wall-pw'); typed = ''; $('pwt').textContent = 'That password did not open the plans. Try again.'; $('pw').hidden = false; }
 }
 let typed = '';
