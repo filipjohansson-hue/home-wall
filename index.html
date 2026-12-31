@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wall test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;gap:22px;text-align:center;background:#060913;color:#eef2ff;font:18px -apple-system,sans-serif}
+#c{font-size:120px;font-weight:600}
+a{display:block;padding:20px 34px;border-radius:22px;background:#171E33;color:#eef2ff;text-decoration:none;font-weight:600}
+a.m{background:#5a4520}
+p{margin:0;color:#8E99B5}
+</style></head><body>
+<div id="c">--.--</div><p id="s">Script did not run</p>
+<a href="shortcuts://run-shortcut?name=Lights%20off">1. All off</a>
+<a class="m" href="shortcuts://run-shortcut?name=Lights%20moody">2. Moody</a>
+<a id="b" href="#">3. All off, then come back here</a>
+<script>
+function t(){var d=new Date();document.getElementById('c').textContent=('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2)}
+t();setInterval(t,5000);
+document.getElementById('s').textContent='The page works on this iPad';
+document.getElementById('b').href='shortcuts://x-callback-url/run-shortcut?name=Lights%20off&x-success='+encodeURIComponent(location.href);
+</script></body></html>
